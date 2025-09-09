@@ -1,0 +1,28 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model ShortUrl {
+  id         String       @id @default(cuid())
+  shortcode  String       @unique
+  url        String
+  createdAt  DateTime     @default(now())
+  expiry     DateTime
+  clicks     ClickEvent[]
+}
+
+model ClickEvent {
+  id         String   @id @default(cuid())
+  shortUrl   ShortUrl @relation(fields: [shortUrlId], references: [id])
+  shortUrlId String
+  timestamp  DateTime @default(now())
+  referrer   String?
+  location   String?
+  ip         String?
+  userAgent  String?
+}

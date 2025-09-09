@@ -1,0 +1,12 @@
+┌──(ram㉿DESKTOP-QE1V1H8)-[~]
+└─$ curl -X POST http://20.244.56.144/evaluation-service/register \
+-H "Content-Type: application/json" \
+-d '{
+  "email": "ramachokkalingam.a@amity.edu",
+  "name": "Ramachokkalingam S A",
+  "mobileNo": "9500274982",
+  "githubUsername": "Ramachokkalingam",
+  "rollNo": "A501132622001",
+  "accessCode": "TqFnjH"
+}'
+{"email":"ramachokkalingam.a@amity.edu","name":"ramachokkalingam s a","rollNo":"a501132622001","accessCode":"TqFnjH","clientID":"2e8d85f8-77ae-4113-a279-837a6a3d8f0d","clientSecret":"SJaueZUrwMXbZFJv"}
